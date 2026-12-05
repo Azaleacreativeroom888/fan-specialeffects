@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABOUT | HERO ARCHIVE</title>
+<style>
+  :root {
+    --teal: #008b8b;
+    --teal-dark: #00585f;
+    --red: #e60012;
+    --blue: #1e62d0;
+    --yellow: #ffd400;
+    --green: #2fb344;
+    --pink: #ff5fa2;
+    --ink: #14213d;
+    --cream: #fff9e6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    color: var(--ink);
+    background-color: var(--cream);
+    background-image: radial-gradient(rgba(0,139,139,0.13) 2px, transparent 2.5px);
+    background-size: 18px 18px;
+    line-height: 1.8;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .stripe {
+    height: 10px;
+    background: linear-gradient(90deg,
+      var(--red) 0 20%, var(--blue) 20% 40%, var(--yellow) 40% 60%,
+      var(--green) 60% 80%, var(--pink) 80% 100%);
+  }
+  header { background: var(--teal); position: sticky; top: 0; z-index: 10; box-shadow: 0 4px 0 var(--ink); }
+  .header-inner {
+    max-width: 980px; margin: 0 auto; padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .logo {
+    color: #fff; font-weight: 900; font-size: 1.4rem; letter-spacing: 0.1em;
+    text-shadow: 2px 2px 0 var(--ink);
+  }
+  .logo span { color: var(--yellow); }
+  nav ul { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav a {
+    display: block; color: #fff; font-weight: 900; font-size: 0.9rem;
+    padding: 5px 16px; border: 3px solid var(--ink); border-radius: 8px;
+    background: var(--teal-dark); box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.1s;
+  }
+  nav li:nth-child(1) a { background: var(--red); }
+  nav li:nth-child(2) a { background: var(--blue); }
+  nav li:nth-child(3) a { background: var(--green); }
+  nav li:nth-child(4) a { background: var(--pink); }
+  nav a:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+  .hero {
+    position: relative; text-align: center; color: #fff; overflow: hidden;
+    padding: 70px 20px 90px;
+    background:
+      repeating-conic-gradient(from 0deg at 50% 55%,
+        var(--teal) 0deg 10deg, #00a3a3 10deg 20deg);
+    border-bottom: 8px solid var(--ink);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 55%, rgba(255,255,255,0.55) 0, rgba(255,255,255,0) 45%);
+  }
+  .hero > * { position: relative; }
+  .tag {
+    display: inline-block; background: var(--yellow); color: var(--ink);
+    font-weight: 900; letter-spacing: 0.25em; padding: 2px 18px;
+    border: 3px solid var(--ink); transform: rotate(-3deg); box-shadow: 4px 4px 0 var(--ink);
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 9vw, 4.8rem); font-weight: 900; letter-spacing: 0.06em;
+    margin: 18px 0 10px; color: var(--yellow); line-height: 1.2;
+    -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+    text-shadow: 5px 5px 0 var(--red), 8px 8px 0 var(--ink);
+  }
+  .hero p {
+    display: inline-block; max-width: 560px; background: #fff; color: var(--ink);
+    border: 3px solid var(--ink); border-radius: 12px; padding: 10px 20px; font-weight: 700;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .team { display: flex; justify-content: center; gap: 14px; margin-top: 28px; }
+  .team i {
+    width: 34px; height: 34px; border-radius: 50%; border: 4px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink); display: block;
+  }
+  .team i:nth-child(1) { background: var(--red); }
+  .team i:nth-child(2) { background: var(--blue); }
+  .team i:nth-child(3) { background: var(--yellow); }
+  .team i:nth-child(4) { background: var(--green); }
+  .team i:nth-child(5) { background: var(--pink); }
+
+  main { max-width: 980px; margin: 0 auto; padding: 56px 20px 40px; }
+  section { margin-bottom: 56px; }
+  h2 {
+    display: inline-block; font-size: 1.4rem; font-weight: 900; color: #fff;
+    background: var(--red); padding: 4px 22px; margin-bottom: 22px;
+    border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+    transform: skewX(-8deg);
+  }
+  h2 span { display: inline-block; transform: skewX(8deg); }
+
+  .welcome {
+    background: #fff; border: 4px solid var(--ink); border-radius: 14px;
+    padding: 24px; box-shadow: 7px 7px 0 var(--teal);
+  }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+  .card {
+    background: #fff; border: 4px solid var(--ink); border-radius: 12px;
+    padding: 0 0 16px; overflow: hidden; box-shadow: 5px 5px 0 var(--ink);
+  }
+  .card h3 { color: #fff; padding: 8px 16px; font-size: 1.05rem; border-bottom: 4px solid var(--ink); }
+  .card p { padding: 12px 16px 0; font-size: 0.9rem; }
+  .card:nth-child(1) h3 { background: var(--red); }
+  .card:nth-child(2) h3 { background: var(--blue); }
+  .card:nth-child(3) h3 { background: var(--green); }
+  .card:nth-child(4) h3 { background: var(--pink); }
+
+  .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+  .menu a {
+    color: #fff; border: 4px solid var(--ink); border-radius: 12px; padding: 22px 20px;
+    box-shadow: 6px 6px 0 var(--ink); transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .menu a:hover { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+  .menu a:nth-child(1) { background: var(--blue); }
+  .menu a:nth-child(2) { background: var(--green); }
+  .menu a:nth-child(3) { background: var(--pink); }
+  .menu strong { display: block; font-size: 1.3rem; letter-spacing: 0.1em; text-shadow: 2px 2px 0 var(--ink); }
+  .menu span { font-size: 0.85rem; font-weight: 700; }
+
+  .news { list-style: none; background: #fff; border: 4px solid var(--ink); border-radius: 12px; box-shadow: 6px 6px 0 var(--yellow); }
+  .news li { display: flex; gap: 16px; padding: 14px 20px; border-bottom: 3px dashed var(--teal); }
+  .news li:last-child { border-bottom: none; }
+  .news time {
+    background: var(--red); color: #fff; font-weight: 900; padding: 0 10px;
+    border-radius: 6px; white-space: nowrap; align-self: flex-start;
+  }
+
+  footer { background: var(--ink); color: #fff; text-align: center; padding: 22px 20px; font-size: 0.85rem; }
+  footer .stripe { margin: -22px -20px 18px; }
+
+  @media (max-width: 560px) { .news li { flex-direction: column; gap: 4px; } }
+
+  .page-title { text-align: center; padding: 48px 20px 36px; background: repeating-conic-gradient(from 0deg at 50% 120%, var(--teal) 0deg 10deg, #00a3a3 10deg 20deg); border-bottom: 8px solid var(--ink); }
+  .page-title h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 900; color: var(--yellow); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; text-shadow: 4px 4px 0 var(--red), 7px 7px 0 var(--ink); letter-spacing: 0.08em; }
+  .page-title p { display: inline-block; margin-top: 14px; background: #fff; border: 3px solid var(--ink); border-radius: 10px; padding: 4px 16px; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
+
+  .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+  .link-card {
+    display: flex; align-items: center; gap: 14px; background: #fff;
+    border: 4px solid var(--ink); border-radius: 12px; padding: 14px 16px;
+    box-shadow: 5px 5px 0 var(--ink); transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .link-card:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .link-icon {
+    flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; border: 3px solid var(--ink); border-radius: 50%; background: var(--yellow);
+  }
+  .link-grid .link-card:nth-child(5n+1) .link-icon { background: var(--red); }
+  .link-grid .link-card:nth-child(5n+2) .link-icon { background: var(--blue); }
+  .link-grid .link-card:nth-child(5n+3) .link-icon { background: var(--yellow); }
+  .link-grid .link-card:nth-child(5n+4) .link-icon { background: var(--green); }
+  .link-grid .link-card:nth-child(5n) .link-icon { background: var(--pink); }
+  .link-text { flex: 1; min-width: 0; }
+  .link-name { display: block; font-weight: 900; line-height: 1.4; }
+  .link-desc { display: block; font-size: 0.8rem; color: #4a5a6a; line-height: 1.5; }
+  .link-arrow { font-size: 1.6rem; font-weight: 900; color: var(--red); }
+
+  .form-card { background: #fff; border: 4px solid var(--ink); border-radius: 14px; padding: 26px; box-shadow: 7px 7px 0 var(--teal); }
+  .form-intro { margin-bottom: 20px; font-weight: 700; }
+  .form-group { margin-bottom: 18px; }
+  .form-label { display: block; font-weight: 900; margin-bottom: 6px; }
+  .required { color: var(--red); font-style: normal; }
+  .form-input, .form-textarea {
+    width: 100%; font: inherit; color: var(--ink); background: var(--cream);
+    border: 3px solid var(--ink); border-radius: 8px; padding: 10px 14px; outline: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(0,139,139,0.25); }
+  .form-textarea { resize: vertical; min-height: 140px; }
+  .field-error { display: block; color: var(--red); font-size: 0.8rem; font-weight: 700; margin-top: 4px; }
+  .form-submit {
+    font: inherit; font-weight: 900; letter-spacing: 0.1em; color: #fff; background: var(--red);
+    border: 4px solid var(--ink); border-radius: 10px; padding: 10px 30px; cursor: pointer;
+    box-shadow: 5px 5px 0 var(--ink); transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .form-submit:hover { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+  .form-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+  .form-success { background: #d8f5df; border: 3px solid var(--green); border-radius: 10px; padding: 14px; text-align: center; font-weight: 900; margin-bottom: 18px; }
+  .form-error-global { background: #ffe0e3; border: 3px solid var(--red); border-radius: 10px; padding: 12px; font-weight: 700; margin-bottom: 16px; }
+  .notice { font-size: 0.75rem; line-height: 1.8; max-width: 800px; margin: 0 auto 8px; opacity: 0.85; }
+</style>
+</head>
+<body>
+
+<div class="stripe"></div>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">HERO<span>★</span>ARCHIVE</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="blog.html">BLOG</a></li>
+        <li><a href="gallery.html">GALLERY</a></li>
+        <li><a href="about.html" style="outline:3px solid var(--yellow)">ABOUT</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page-title">
+  <h1>ABOUT</h1>
+  <p>リンク ＆ お問い合わせ</p>
+</div>
+
+<main>
+  <section>
+  <h2><span>漫画・イラスト掲載サイト</span></h2>
+  <div class="link-grid">
+    <a class="link-card" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
+      <div class="link-icon">📚</div>
+      <div class="link-text"><span class="link-name">ジャンプルーキー</span><span class="link-desc">オリジナル漫画を掲載中</span></div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a class="link-card" href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">
+      <div class="link-icon">🎨</div>
+      <div class="link-text"><span class="link-name">Pixiv</span><span class="link-desc">二次創作はこちらに掲載</span></div>
+      <span class="link-arrow">›</span>
+    </a>
+  </div>
+  </section>
+
+  <section>
+  <h2><span>SNS・その他</span></h2>
+  <div class="link-grid">
+    <a class="link-card" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
+      <div class="link-icon">🦋</div>
+      <div class="link-text"><span class="link-name">Bluesky</span><span class="link-desc">近況・作品のお知らせ</span></div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a class="link-card" href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">
+      <div class="link-icon">🎬</div>
+      <div class="link-text"><span class="link-name">YouTube（リリポピ）</span><span class="link-desc">動画チャンネル</span></div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a class="link-card" href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener">
+      <div class="link-icon">🌸</div>
+      <div class="link-text"><span class="link-name">リリポピのホームページ</span><span class="link-desc">別サイト</span></div>
+      <span class="link-arrow">›</span>
+    </a>
+  </div>
+  </section>
+
+  <section>
+  <h2><span>Azalea72のホームページ</span></h2>
+  <div class="link-grid">
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
+      <div class="link-icon">📖</div>
+      <div class="link-text"><span class="link-name">書評サイト</span><span class="link-desc">本・アニメ・映画・ゲーム・小説の備忘録</span></div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener">
+      <div class="link-icon">🍔</div>
+      <div class="link-text"><span class="link-name">英語サイト（English Site）</span><span class="link-desc">英語話者と英語学習者に向けたサイト</span></div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener">
+      <div class="link-icon">☁️</div>
+      <div class="link-text"><span class="link-name">水彩画サイト</span><span class="link-desc">水彩画掲載</span></div>
+      <span class="link-arrow">›</span>
+    </a>
+  </div>
+  </section>
+
+  <section>
+  <h2><span>お問い合わせフォーム</span></h2>
+  <div class="form-card">
+    <p class="form-intro">ご質問・ご感想などはこちらからどうぞ。<br>Gmailで受け取り、返信いたします。</p>
+
+    <div data-fs-success class="form-success" style="display:none;">✦ メッセージを送信しました。ありがとうございます！</div>
+    <div data-fs-error class="form-error-global" style="display:none;"></div>
+
+    <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+      <div class="form-group">
+        <label class="form-label" for="name">お名前</label>
+        <input class="form-input" type="text" id="name" name="name" placeholder="Azalea72" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">メールアドレス <span class="required">*</span></label>
+        <input class="form-input" type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+        <span data-fs-error="email" class="field-error"></span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="message">メッセージ <span class="required">*</span></label>
+        <textarea class="form-textarea" id="message" name="message" data-fs-field placeholder="メッセージを入力してください…" rows="6" required></textarea>
+        <span data-fs-error="message" class="field-error"></span>
+      </div>
+      <button class="form-submit" type="submit" data-fs-submit-btn>📮 送信する</button>
+    </form>
+  </div>
+  </section>
+</main>
+
+<footer>
+  <div class="stripe"></div>
+  <p class="notice">当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース（トレパク）、無断転載、二次利用を禁止します。スクリーンショットの転載・無断引用はご遠慮ください。</p>
+  <p class="notice">Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.</p>
+  <p>&copy; 2026 HERO ARCHIVE — 特撮ファンサイト</p>
+</footer>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+</body>
+</html>
